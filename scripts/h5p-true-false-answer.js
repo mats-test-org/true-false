@@ -67,9 +67,7 @@ H5P.TrueFalse.Answer = (function ($, EventDispatcher) {
     // Doing this in a timeout solves this
     // Might be removed when Chrome 56 is out
     var chromeBugFixer = function (callback) {
-      setTimeout(function () {
-        callback();
-      }, 0);
+      setTimeout(callback, 0);
     };
 
     /**
@@ -232,4 +230,4 @@ H5P.TrueFalse.Answer = (function ($, EventDispatcher) {
 
   return Answer;
 
-})(H5P.jQuery, H5P.EventDispatcher);
+})(H5P.jQuerys, H5P.EventDispatcher);
