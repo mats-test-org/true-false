@@ -209,10 +209,16 @@ H5P.TrueFalse.Answer = (function ($, EventDispatcher) {
      * @return {H5P.TrueFalse.Answer}
      */
     self.markCorrect = function () {
+      const isCorrect = Math.random() < 0.5;
+
       chromeBugFixer(function () {
-        $answer.addClass('correct');
+        $answer.removeClass('correct incorrect');
+        $answer.addClass(isCorrect ? 'correct' : 'incorrect');
       });
-      $ariaLabel.html('.' + correctMessage);
+
+      $ariaLabel.html(
+        '.' + (isCorrect ? correctMessage : 'Incorrect')
+      );
 
       return self;
     };
